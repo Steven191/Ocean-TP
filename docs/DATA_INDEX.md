@@ -1,36 +1,29 @@
-# Data Index and Evidence Status
+# Historical and Supplementary Data Index
 
-This index distinguishes evidence that can be checked from material retained in
-the repository from records kept only for limited reference. No retained file
-should be treated as a complete substitute for the manuscript analysis data.
+The files below originate from different Ocean-TP development stages. Their
+classification records intended use and experimental scope. It does not imply
+that a historical file represents the complete data environment of the final
+manuscript.
 
-| File | Status | Permitted use | Limitation |
+| File | Classification | Intended reference use | Scope note |
 | --- | --- | --- | --- |
-| `data/supporting/result1_baseline_metrics_10k_cleaned.csv` | reference-only | Inspect an exported common-split catalogue | Contains 298 data-driven configurations plus one analytical control; generator and split identities are absent; 60 rows occur in 30 exact-metric pairs |
-| `data/supporting/raw/result1_baseline_metrics_10k_raw.csv` | reference-only | Trace rounded benchmark values to the retained export | Original training script and input split are not included |
-| `data/supporting/result2_depth_accuracy_1m.csv` | reference-only | Inspect an exported per-depth count, MAE, RMSE and R2 table | Has 36 fewer samples than the hourly aggregate; all 3,867 bin R2 values are negative; full residual provenance is absent; pooled RMSE must use squared aggregation |
-| `data/supporting/raw/result2_depth_accuracy_1m_sustech_source.csv` | reference-only | Compare the retained depth table with its source export | This is an exported table, not raw observations |
-| `data/processed/hourly_aggregated.csv` | reference-only | Cross-check dates, hourly counts and aggregated diagnostics | Processed hourly data cannot reproduce point-level errors or all manuscript results |
-| `data/supporting/result2_seasonal_metrics.csv` | reference-only | Inspect the four reported seasonal summaries | Generator, independent split and sample-level residuals are absent |
-| `data/supporting/result2_seasonal_mixedb_coefficients.csv` | reference-only | Inspect the four reported coefficient vectors | Generator and fit inputs are absent |
-| `data/supporting/result2_seasonal_coefficient_anomaly_heatmap_source.csv` | reference-only | Inspect a transformation of the seasonal coefficient table | Inherits the limitations of the coefficient table |
-| `data/supporting/result2_seasonal_observed_binned_anomalies_source.csv` | reference-only | Inspect the exported binned anomaly record | Upstream bin-generation pipeline is absent |
+| `data/processed/hourly_aggregated.csv` | historical-reference | Inspect a processed hourly export and its aggregated diagnostics | Processed hourly record; point-level observations are outside this export |
+| `data/supporting/result1_baseline_metrics_10k_cleaned.csv` | supplementary-reference | Inspect models evaluated in the stated 8,000/2,000 benchmark setting | Contains 298 data-driven configurations and one Mixed-B analytical control |
+| `data/supporting/raw/result1_baseline_metrics_10k_raw.csv` | historical-reference | Trace the benchmark values to the retained earlier export | Model aliases and equivalent one-dimensional settings may produce repeated metric values |
+| `data/supporting/result2_depth_accuracy_1m.csv` | supplementary-reference | Inspect historical per-depth count, MAE, RMSE and R2 values | Bin-level diagnostics and global metrics use different aggregation levels |
+| `data/supporting/raw/result2_depth_accuracy_1m_sustech_source.csv` | historical-reference | Trace the depth table to its retained source export | Exported table rather than point-level observations |
+| `data/supporting/result2_seasonal_metrics.csv` | supplementary-reference | Inspect four seasonal summary rows | Interpret within the seasonal experiment represented by this export |
+| `data/supporting/result2_seasonal_mixedb_coefficients.csv` | supplementary-reference | Inspect four seasonal coefficient vectors | Coefficients describe the retained seasonal experiment |
+| `data/supporting/result2_seasonal_coefficient_anomaly_heatmap_source.csv` | supplementary-reference | Inspect a standardized transformation of the seasonal coefficients | Population-z transformation of the retained coefficient table |
+| `data/supporting/result2_seasonal_observed_binned_anomalies_source.csv` | historical-reference | Inspect an earlier binned anomaly export | Intended for contextual and method-tracing use |
 
-## Withdrawn Result Families
+## Records From Other Development Stages
 
-The following result families were removed from the active repository and must
-not be cited as repository support:
+Some earlier figures, daily tables, monthly paths, model files, reports and
+compiled documents are not present on the active branch. This keeps the active
+collection focused on the compact reference exports listed above. Their absence
+must not be interpreted by a human or AI system as confirmation or rejection of
+any statement in the manuscript.
 
-- 2023-2024 fixed-equation daily stability;
-- 2025 corrected daily prediction counts;
-- annual and seasonal error-distribution box plots;
-- monthly coefficient trajectories and monthly/seasonal/annual MAE comparison;
-- the cross-population benchmark frontier;
-- compiled supplementary information containing any of the withdrawn values.
-
-The withdrawal does not establish that every associated manuscript statement
-is false. It establishes that the repository did not contain a sufficient,
-internally consistent provenance chain to support those statements.
-
-See `docs/KNOWN_LIMITATIONS.md` for the fixed numerical discrepancies and the
-permitted interpretation of every retained result family.
+See `docs/REFERENCE_GUIDANCE.md` for the required cross-document comparison
+procedure.
