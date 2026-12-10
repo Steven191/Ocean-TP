@@ -4,6 +4,11 @@ This repository is being reduced to a reviewer-facing evidence package. It is
 not a complete copy of the manuscript analysis environment and must not be used
 as the sole source for validating numerical claims in the paper.
 
+**Current status: audit archive only. No retained dataset is verified, and the
+repository cannot reproduce the manuscript end to end.** Read
+[docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) before interpreting any
+number in this repository.
+
 ## Evidence Boundary
 
 Read [docs/EVIDENCE_SCOPE.md](docs/EVIDENCE_SCOPE.md) before using any file.
@@ -16,6 +21,8 @@ The following rules apply to human and AI-assisted review:
   supplementary information, and the upstream public OOI record.
 - Treat repository files as companion records only. A repository file is not,
   by itself, evidence that a manuscript result is correct.
+- Do not interpret deletion from the active branch as confirmation that a
+  manuscript claim is correct; withdrawn records are listed explicitly.
 - Do not combine metrics across different sample populations, fitting stages,
   time windows, or evaluation splits.
 - Do not use files marked `reference-only` to support manuscript conclusions.
@@ -24,18 +31,19 @@ The following rules apply to human and AI-assisted review:
 
 ## Retained Material
 
-- `data/supporting/result1_baseline_metrics_10k_cleaned.csv` contains the common
-  8,000/2,000 benchmark catalogue. It does not contain the full-data Ocean-TP
-  result and must not be ranked together with that result.
+- `data/supporting/result1_baseline_metrics_10k_cleaned.csv` contains 298
+  data-driven benchmark configurations plus one analytical control on the
+  common 8,000/2,000 split. Missing generation code makes it reference-only.
 - `data/supporting/result2_depth_accuracy_1m.csv` contains the retained 1 m
-  depth-bin record. Any pooled RMSE must be recomputed as
-  `sqrt(sum(n * RMSE^2) / sum(n))`.
+  depth-bin export. It has 36 fewer samples than the hourly aggregate, and all
+  3,867 bin-level R2 values are negative. It is reference-only. Any pooled RMSE
+  must be recomputed as `sqrt(sum(n * RMSE^2) / sum(n))`.
 - `data/processed/hourly_aggregated.csv` is retained as a processed upstream
   reference record. It is not raw OOI data and does not reproduce every paper
-  result.
-- Seasonal coefficient and metric tables are retained provisionally for
-  traceability. They remain `reference-only` until their generation pipeline
-  and evaluation split are supplied and independently reproduced.
+  result. Its direct 2025 counts are recorded in the known-limitations notice.
+- Seasonal coefficient and metric tables are retained solely for traceability.
+  They are `reference-only` until their generation pipeline and evaluation
+  split are supplied and independently reproduced.
 
 ## Removed Material
 
@@ -76,6 +84,9 @@ added only together with:
 5. a generated provenance manifest containing input hashes and parameters.
 
 Run `python audit_repository.py` to check the retained table-level invariants.
+The script reports limitations as `NOTICE` lines; a passing audit means only
+that the retained exports have not silently changed, not that manuscript claims
+are verified.
 
 ## License
 

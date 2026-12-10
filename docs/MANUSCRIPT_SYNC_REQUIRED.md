@@ -58,8 +58,8 @@ file is not sufficient support.
 - Seasonal coefficient vectors can remain as descriptive reference values, but
   claims of independent validation require the missing fit and residual
   pipeline.
-- Depth-bin MAE/RMSE profiles can remain provisional descriptive records. Avoid
-  causal physical interpretations until sample selection and residual
+- Depth-bin MAE/RMSE profiles can remain reference-only descriptive records.
+  Avoid causal physical interpretations until sample selection and residual
   provenance are documented.
 
 ## Reinstatement Rule

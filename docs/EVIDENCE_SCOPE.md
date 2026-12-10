@@ -48,6 +48,10 @@ evaluation split should be reported rather than rationalized.
   computed or liable to create a false comparison.
 
 At the date of this audit, no retained dataset qualifies as fully `verified`.
+No retained dataset is currently classified as `provisional`; every retained
+CSV is `reference-only`. Passing `audit_repository.py` checks file invariants
+and known discrepancies only. It does not promote any record to evidence for a
+manuscript claim.
 
 ## Prohibited Practices
 

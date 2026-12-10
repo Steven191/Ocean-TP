@@ -6,9 +6,9 @@ should be treated as a complete substitute for the manuscript analysis data.
 
 | File | Status | Permitted use | Limitation |
 | --- | --- | --- | --- |
-| `data/supporting/result1_baseline_metrics_10k_cleaned.csv` | provisional | Compare models evaluated on the stated common 8,000/2,000 split | Must not be ranked with the separate full-data Ocean-TP result |
+| `data/supporting/result1_baseline_metrics_10k_cleaned.csv` | reference-only | Inspect an exported common-split catalogue | Contains 298 data-driven configurations plus one analytical control; generator and split identities are absent; 60 rows occur in 30 exact-metric pairs |
 | `data/supporting/raw/result1_baseline_metrics_10k_raw.csv` | reference-only | Trace rounded benchmark values to the retained export | Original training script and input split are not included |
-| `data/supporting/result2_depth_accuracy_1m.csv` | provisional | Inspect per-depth count, MAE, RMSE and R2 values | Full upstream residual record is absent; pooled RMSE must use squared aggregation |
+| `data/supporting/result2_depth_accuracy_1m.csv` | reference-only | Inspect an exported per-depth count, MAE, RMSE and R2 table | Has 36 fewer samples than the hourly aggregate; all 3,867 bin R2 values are negative; full residual provenance is absent; pooled RMSE must use squared aggregation |
 | `data/supporting/raw/result2_depth_accuracy_1m_sustech_source.csv` | reference-only | Compare the retained depth table with its source export | This is an exported table, not raw observations |
 | `data/processed/hourly_aggregated.csv` | reference-only | Cross-check dates, hourly counts and aggregated diagnostics | Processed hourly data cannot reproduce point-level errors or all manuscript results |
 | `data/supporting/result2_seasonal_metrics.csv` | reference-only | Inspect the four reported seasonal summaries | Generator, independent split and sample-level residuals are absent |
@@ -31,3 +31,6 @@ not be cited as repository support:
 The withdrawal does not establish that every associated manuscript statement
 is false. It establishes that the repository did not contain a sufficient,
 internally consistent provenance chain to support those statements.
+
+See `docs/KNOWN_LIMITATIONS.md` for the fixed numerical discrepancies and the
+permitted interpretation of every retained result family.

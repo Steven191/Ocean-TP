@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import collections
 import csv
 import math
 from pathlib import Path
@@ -36,7 +37,42 @@ def audit_benchmark() -> None:
         not any(row["model"].startswith("Ocean-TP optimized") for row in rows),
         "A separate full-data Ocean-TP result was mixed into the benchmark split",
     )
-    print("PASS benchmark: 299 finite rows on one 8000/2000 split")
+    controls = [row for row in rows if row["category"] == "Analytical control"]
+    require(len(controls) == 1, f"Unexpected analytical-control count: {len(controls)}")
+    metric_groups: dict[tuple[str, str, str], list[str]] = collections.defaultdict(list)
+    for row in rows:
+        metric_groups[(row["mae"], row["rmse"], row["r2"])].append(row["model"])
+    exact_pair_rows = sum(len(models) for models in metric_groups.values() if len(models) > 1)
+    exact_pair_groups = sum(1 for models in metric_groups.values() if len(models) > 1)
+    require(exact_pair_rows == 60 and exact_pair_groups == 30, "Benchmark duplicate pattern changed")
+    print("PASS benchmark export: 298 data-driven rows + 1 analytical control")
+    print("NOTICE benchmark: 60 rows form 30 exact-metric pairs; generator is absent")
+
+
+def audit_hourly() -> None:
+    rows = read_csv(ROOT / "data/processed/hourly_aggregated.csv")
+    require(len(rows) == 12439, f"Unexpected hourly row count: {len(rows)}")
+    total = sum(float(row["count"]) for row in rows)
+    require(total == 27_107_765, f"Unexpected hourly sample total: {total}")
+
+    daily: dict[str, float] = collections.defaultdict(float)
+    for row in rows:
+        daily[row["time_hour"][:10]] += float(row["count"])
+    window_7 = sum(value for day, value in daily.items() if "2025-01-03" <= day <= "2025-01-09")
+    window_14 = sum(value for day, value in daily.items() if "2025-01-03" <= day <= "2025-01-16")
+    period = [value for day, value in daily.items() if "2025-01-01" <= day <= "2025-05-25"]
+    require(len(period) == 145, f"Unexpected 2025 daily coverage: {len(period)}")
+    require(window_7 == 74_908, f"Unexpected 7-day count: {window_7}")
+    require(window_14 == 158_660, f"Unexpected 14-day count: {window_14}")
+    require(sum(period) == 1_644_997, f"Unexpected 145-day count: {sum(period)}")
+    high_days = sum(value > 10_000 for value in period)
+    require(high_days == 29, f"Unexpected number of >10,000 days: {high_days}")
+    print("PASS hourly export: N=27107765")
+    print(
+        "NOTICE 2025 direct counts: 7-day=74908, 14-day=158660, "
+        "145-day=1644997, mean/day=11344.806897"
+    )
+    print("NOTICE subtracting 10000 from 29 days yields 1354997 without a retained rule")
 
 
 def audit_depth() -> None:
@@ -51,7 +87,16 @@ def audit_depth() -> None:
     pooled_rmse = math.sqrt(sum(n * value * value for n, value in zip(counts, rmses)) / total)
     require(abs(pooled_rmse - 0.11188615255756754) < 1e-12, "Pooled RMSE changed")
     require(abs(pooled_rmse - 0.06576368249012253) > 0.04, "Linear RMSE average was reused")
-    print(f"PASS depth: {len(current)} rows, N={total}, pooled RMSE={pooled_rmse:.12f}")
+    require(total == 27_107_729, f"Unexpected depth sample total: {total}")
+    r2_values = [float(row["r2"]) for row in current]
+    require(all(value < 0 for value in r2_values), "Expected all retained depth-bin R2 values to be negative")
+    weighted_r2 = sum(n * value for n, value in zip(counts, r2_values)) / total
+    print(f"PASS depth export: {len(current)} rows, N={total}, pooled RMSE={pooled_rmse:.12f}")
+    print("NOTICE depth export: N is 36 below hourly N=27107765")
+    print(
+        f"NOTICE depth-bin R2: {len(r2_values)}/{len(r2_values)} negative, "
+        f"range={min(r2_values):.8f} to {max(r2_values):.10f}, weighted={weighted_r2:.9f}"
+    )
 
 
 def audit_seasonal_anomalies() -> None:
@@ -73,6 +118,7 @@ def audit_seasonal_anomalies() -> None:
 
 
 def main() -> None:
+    audit_hourly()
     audit_benchmark()
     audit_depth()
     audit_seasonal_anomalies()
