@@ -8,4 +8,16 @@ __pycache__/
 *.bak
 *.tiff
 *.tif
-docs/supporting_information/build/
+
+# Reviewer-facing repository: keep working manuscripts and generated binary
+# artifacts out of the evidence branch.
+archive/
+models/
+results/
+docs/assets/
+docs/legacy_reports/
+docs/supporting_information/
+*.docx
+*.pptx
+*.pt
+*.zip

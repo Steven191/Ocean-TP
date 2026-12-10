@@ -11,7 +11,3 @@
 *.jpg binary
 *.jpeg binary
 *.svg text eol=lf
-*.docx binary
-*.pptx binary
-*.pt binary
-*.zip binary
